@@ -69,7 +69,20 @@ DSH Web GUI 与官方桌面客户端的**技能中心**：按来源分级浏览�
 
 ## 安装
 
-### 从本仓库安装（推荐）
+### 直接从 GitHub 安装
+
+```sh
+dsh plugin --profile web add github:GundamDr1ver/dsh-skill-center-url
+```
+
+`lib/` 已提交，git 安装不需要构建，也不需要 `allowBuilds` 授权。需要可复现时
+可以锁定 commit：
+
+```sh
+dsh plugin --profile web add github:GundamDr1ver/dsh-skill-center-url#<commit>
+```
+
+### 从本地 clone 安装
 
 ```sh
 git clone https://github.com/GundamDr1ver/dsh-skill-center-url.git

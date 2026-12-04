@@ -89,7 +89,20 @@ A visual Skill Center for DeepSeek Harness (DSH) Web GUI and desktop client: bro
 
 ## Install
 
-### From this repository (recommended)
+### Straight from GitHub
+
+```sh
+dsh plugin --profile web add github:GundamDr1ver/dsh-skill-center-url
+```
+
+`lib/` is committed, so a git install needs no build step and no
+`allowBuilds` approval. Pin a commit for a reproducible install:
+
+```sh
+dsh plugin --profile web add github:GundamDr1ver/dsh-skill-center-url#<commit>
+```
+
+### From a local clone
 
 ```sh
 git clone https://github.com/GundamDr1ver/dsh-skill-center-url.git
