@@ -9,7 +9,7 @@
  */
 import { clientBundle } from './shared/tsdown.client.ts'
 
-export default clientBundle('@gundamdr1ver/dsh-skill-center-url', ['src/index.ts'], {
+export default clientBundle('dsh-skill-center-url', ['src/index.ts'], {
   libExternal: [
     '@deepseek-ai/dsh-client-locale',
     '@deepseek-ai/dsh-client-ui-slots',

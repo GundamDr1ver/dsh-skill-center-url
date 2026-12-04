@@ -1,5 +1,5 @@
 {
-  "name": "@gundamdr1ver/dsh-skill-center-url",
+  "name": "dsh-skill-center-url",
   "description": "DSH skill center: browse loaded skills by source, enable/disable, create and delete, and import skills from a local directory, a .zip archive, or an http(s) URL (zip or raw SKILL.md).",
   "version": "0.1.0",
   "icon": "icon.svg",

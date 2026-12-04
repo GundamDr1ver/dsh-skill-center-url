@@ -3,7 +3,7 @@
 English | [中文](README.zh.md)
 
 <p align="center">
-  <img src="https://img.shields.io/npm/v/@gundamdr1ver/dsh-skill-center-url?style=flat-square" alt="Version">
+  <img src="https://img.shields.io/npm/v/dsh-skill-center-url?style=flat-square" alt="Version">
   &nbsp;
   <img src="https://img.shields.io/badge/DSH-%3E%3D0.2.2--rc.3-4c6ef5?style=flat-square&amp;labelColor=454a54" alt="DSH">
   &nbsp;
@@ -121,7 +121,7 @@ building; run `pnpm build` after changing `src/`.
 After an npm publish:
 
 ```sh
-dsh plugin --profile web add @gundamdr1ver/dsh-skill-center-url@latest
+dsh plugin --profile web add dsh-skill-center-url@latest
 ```
 
 Restart DSH after installing; the "Skill Center" entry appears in the sidebar.

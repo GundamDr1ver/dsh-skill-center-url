@@ -131,4 +131,4 @@ function applyImpl(ctx: Context, config?: Config): void {
  * one profile, so the second host apply must be a no-op instead of
  * re-registering the same routes and failing the boot.
  */
-export const apply = mountOnce('@gundamdr1ver/dsh-skill-center-url', applyImpl)
+export const apply = mountOnce('dsh-skill-center-url', applyImpl)

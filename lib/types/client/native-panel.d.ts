@@ -13,7 +13,7 @@
  * ui-layout / ui-sidebar therefore does not matter, and neither does a shell
  * that cannot serve the seats (the callback simply never runs).
  *
- * @module @gundamdr1ver/dsh-skill-center-url/client
+ * @module dsh-skill-center-url/client
  */
 import type { Context as ClientContext } from '@deepseek-ai/cordis';
 import type { SkillApi } from './api.ts';

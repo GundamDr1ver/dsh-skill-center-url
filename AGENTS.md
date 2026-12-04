@@ -64,7 +64,7 @@ DSH Web GUI 的**技能中心**插件：侧边栏「技能中心」入口打开�
 ## 提交前检查
 
 ```sh
-pnpm --filter @gundamdr1ver/dsh-skill-center-url typecheck
-pnpm --filter @gundamdr1ver/dsh-skill-center-url test
-pnpm --filter @gundamdr1ver/dsh-skill-center-url build
+pnpm --filter dsh-skill-center-url typecheck
+pnpm --filter dsh-skill-center-url test
+pnpm --filter dsh-skill-center-url build
 ```

@@ -3,7 +3,7 @@
 [English](README.md) | 中文
 
 <p align="center">
-  <img src="https://img.shields.io/npm/v/@gundamdr1ver/dsh-skill-center-url?style=flat-square" alt="Version">
+  <img src="https://img.shields.io/npm/v/dsh-skill-center-url?style=flat-square" alt="Version">
   &nbsp;
   <img src="https://img.shields.io/badge/DSH-%3E%3D0.2.2--rc.3-4c6ef5?style=flat-square&amp;labelColor=454a54" alt="DSH">
   &nbsp;
@@ -100,7 +100,7 @@ dsh plugin --profile web add link:$(pwd)
 发布到 npm 后：
 
 ```sh
-dsh plugin --profile web add @gundamdr1ver/dsh-skill-center-url@latest
+dsh plugin --profile web add dsh-skill-center-url@latest
 ```
 
 安装后重启 DSH，侧边栏出现「技能中心」入口。
