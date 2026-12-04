@@ -82,5 +82,8 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/GundamDr1ver/dsh-skill-center-url.git"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
