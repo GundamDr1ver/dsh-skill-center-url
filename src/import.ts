@@ -185,6 +185,44 @@ function isRedirect(status: number): boolean {
  * @returns the classified body.
  * @throws {ImportRequestError} on a bad URL, HTTP error, timeout or oversized body.
  */
+/**
+ * Read a fetched body while enforcing the import size cap.
+ *
+ * `arrayBuffer()` would buffer however much a hostile or misconfigured server
+ * sends before anyone can compare it to the cap, so the body is consumed chunk
+ * by chunk and the request is aborted the moment it passes the limit.
+ */
+async function readBodyCapped(
+  response: Response,
+  url: URL,
+  controller: AbortController,
+): Promise<Buffer> {
+  const declared = Number(response.headers.get('content-length') ?? Number.NaN)
+  if (Number.isFinite(declared) && declared > IMPORT_LIMITS.archiveBytes) {
+    throw new ImportRequestError(`URL body exceeds the ${IMPORT_LIMITS.archiveBytes} byte import limit: ${url.href}`)
+  }
+  if (response.body === null) return Buffer.alloc(0)
+  const reader = response.body.getReader()
+  const chunks: Buffer[] = []
+  let total = 0
+  try {
+    for (;;) {
+      const { done, value } = await reader.read()
+      if (done) break
+      total += value.byteLength
+      if (total > IMPORT_LIMITS.archiveBytes) {
+        controller.abort()
+        throw new ImportRequestError(`URL body exceeds the ${IMPORT_LIMITS.archiveBytes} byte import limit: ${url.href}`)
+      }
+      chunks.push(Buffer.from(value))
+    }
+  } catch (error) {
+    await reader.cancel().catch(() => undefined)
+    throw error
+  }
+  return Buffer.concat(chunks)
+}
+
 export async function fetchImportUrl(raw: string): Promise<FetchedImport> {
   let current = parseImportUrl(raw)
   // One deadline for the whole fetch, redirects and body read included, so a
@@ -223,16 +261,13 @@ export async function fetchImportUrl(raw: string): Promise<FetchedImport> {
         if (!response.ok) {
           throw new ImportRequestError(`import URL responded with HTTP ${response.status}: ${current.href}`)
         }
-        bytes = Buffer.from(await response.arrayBuffer())
+        bytes = await readBodyCapped(response, current, controller)
       } catch (error) {
         if (error instanceof ImportRequestError) throw error
         const reason = controller.signal.aborted
           ? `timed out after ${URL_IMPORT_LIMITS.timeoutMs} ms`
           : error instanceof Error ? error.message : String(error)
         throw new ImportRequestError(`could not fetch ${current.href}: ${reason}`)
-      }
-      if (bytes.length > IMPORT_LIMITS.archiveBytes) {
-        throw new ImportRequestError(`URL body exceeds the ${IMPORT_LIMITS.archiveBytes} byte import limit`)
       }
       // The magic decides, not the content type: many file hosts serve a zip
       // as application/octet-stream, and some CDNs mislabel markdown.

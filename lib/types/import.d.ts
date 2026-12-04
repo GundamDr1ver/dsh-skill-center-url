@@ -134,18 +134,6 @@ export interface FetchedImport {
  * @throws {ImportRequestError} when the URL is not a usable http(s) target.
  */
 export declare function parseImportUrl(raw: string): URL;
-/**
- * Fetch a user-named URL and classify the body.
- *
- * Redirects are followed by hand (max 5) so every hop is re-validated, and the
- * body is capped at the archive limit. A body starting with `PK\x03\x04` is
- * treated as a zip whatever the content type says (many hosts serve archives as
- * `application/octet-stream`); an HTML page is rejected with a hint instead of
- * being imported as markdown.
- * @param raw - the absolute http(s) URL to fetch.
- * @returns the classified body.
- * @throws {ImportRequestError} on a bad URL, HTTP error, timeout or oversized body.
- */
 export declare function fetchImportUrl(raw: string): Promise<FetchedImport>;
 /**
  * Decode a zip archive into its file entries (stored and deflate methods).

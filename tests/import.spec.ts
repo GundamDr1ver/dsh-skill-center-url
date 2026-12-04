@@ -387,6 +387,13 @@ describe('Skill import: URL source', () => {
           res.writeHead(404)
           res.end('nope')
           return
+        case '/huge':
+          // Stream past the 4 MB import cap: no Content-Length, so the reader
+          // itself has to enforce the limit.
+          res.writeHead(200, { 'content-type': 'application/octet-stream' })
+          res.write(Buffer.alloc(3 * 1024 * 1024))
+          res.end(Buffer.alloc(2 * 1024 * 1024))
+          return
         default:
           res.writeHead(200, { 'content-type': 'text/plain' })
           res.end(skillFile('default-skill'))
@@ -463,6 +470,14 @@ describe('Skill import: URL source', () => {
     const failure = fetchImportUrl(`${base}/missing`)
     // Then the refusal carries both facts
     await expect(failure).rejects.toThrow(new RegExp(`HTTP 404: ${base}/missing`, 'u'))
+  })
+
+  it('operator importing a URL that streams past the size cap is stopped', async () => {
+    // Given a body larger than the import cap, streamed without Content-Length
+    // When it is imported
+    const attempt = fetchImportUrl(`${base}/huge`)
+    // Then the reader stops instead of buffering the whole response
+    await expect(attempt).rejects.toThrow(/exceeds the 4194304 byte import limit/u)
   })
 
   it('operator entering a non-http URL is refused before any request', () => {
